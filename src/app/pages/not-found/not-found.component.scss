@@ -1,0 +1,17 @@
+.nf {
+  display: grid;
+  place-items: center;
+  min-height: 50vh;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}

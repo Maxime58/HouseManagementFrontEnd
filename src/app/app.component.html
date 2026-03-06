@@ -1,0 +1,34 @@
+<header class="app-header">
+  <div class="brand">House Manager</div>
+  <nav class="nav" *ngIf="(loggedIn$ | async) === true">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/documents" routerLinkActive="active">Documents</a>
+    <a routerLink="/shopping" routerLinkActive="active">Shopping</a>
+    <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+    <a routerLink="/family" routerLinkActive="active">Family</a>
+  </nav>
+  <div class="actions" *ngIf="(loggedIn$ | async) !== true">
+    <a routerLink="/login" class="btn-link">Login</a>
+    <a routerLink="/register" class="btn-link">Register</a>
+  </div>
+  <div class="actions" *ngIf="(loggedIn$ | async) === true">
+    <button class="secondary" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="app-banner" *ngIf="(error$ | async) as err">
+  <div class="banner-content">
+    <strong>Erreur:</strong> {{ err.message }}
+    <button class="ghost" (click)="errors.clear()">Fermer</button>
+  </div>
+</div>
+
+<main class="app-main">
+  <router-outlet />
+</main>
+
+<div class="app-loader" *ngIf="(loading$ | async) as count">
+  <div class="loader-backdrop" *ngIf="count > 0">
+    <div class="spinner"></div>
+  </div>
+</div>

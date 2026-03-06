@@ -1,0 +1,52 @@
+<section>
+  <h1>Documents</h1>
+  <p class="muted">Upload and manage family documents.</p>
+</section>
+
+<section>
+  <h2>Upload document</h2>
+  <div class="grid grid-2">
+    <div>
+      <label>Title</label>
+      <input [(ngModel)]="title" type="text" />
+    </div>
+    <div>
+      <label>Category</label>
+      <select [(ngModel)]="category">
+        <option>VERZEKERING</option>
+        <option>CONTRACT</option>
+        <option>FACTUUR</option>
+        <option>OVERIG</option>
+      </select>
+    </div>
+    <div>
+      <label>Expiry date</label>
+      <input [(ngModel)]="expiryDate" type="date" />
+    </div>
+    <div>
+      <label>File</label>
+      <input type="file" (change)="onFileChange($event)" />
+    </div>
+  </div>
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <button (click)="upload()">Upload</button>
+</section>
+
+<section>
+  <h2>All documents</h2>
+  <div class="list">
+    <div class="card" *ngFor="let doc of documents">
+      <div class="row">
+        <div>
+          <strong>{{ doc.title }}</strong>
+          <div class="muted">{{ doc.category }} · {{ doc.uploadedAt | date:'short' }}<span *ngIf="doc.expiryDate"> · Expire le {{ doc.expiryDate | date:'shortDate' }}</span></div>
+        </div>
+        <div class="row">
+          <button class="secondary" (click)="download(doc)">Download</button>
+          <button class="secondary" (click)="delete(doc)">Delete</button>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="documents.length === 0" class="muted">No documents available.</p>
+  </div>
+</section>

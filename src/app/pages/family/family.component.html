@@ -1,0 +1,50 @@
+<section>
+  <h1>Family</h1>
+  <p class="muted">Create or join a family workspace.</p>
+</section>
+
+<section *ngIf="!family">
+  <h2>Create family</h2>
+  <div class="grid grid-2">
+    <div>
+      <label>Family name</label>
+      <input [(ngModel)]="name" type="text" />
+    </div>
+    <div class="actions">
+      <button (click)="createFamily()">Create</button>
+    </div>
+  </div>
+</section>
+
+<section *ngIf="!family">
+  <h2>Join family</h2>
+  <div class="grid grid-2">
+    <div>
+      <label>Invite code</label>
+      <input [(ngModel)]="inviteCode" type="text" />
+    </div>
+    <div class="actions">
+      <button class="secondary" (click)="joinFamily()">Join</button>
+    </div>
+  </div>
+</section>
+
+<section *ngIf="family">
+  <h2>Current family</h2>
+  <div class="card">
+    <strong>{{ family.name }}</strong>
+    <div class="muted">Invite code: <span class="code">{{ family.inviteCode }}</span></div>
+    <div class="muted">Members: {{ family.memberCount }}</div>
+  </div>
+</section>
+
+<section *ngIf="family">
+  <h2>Members</h2>
+  <div class="list">
+    <div class="card" *ngFor="let member of members">
+      <strong>{{ member.firstName }} {{ member.lastName }}</strong>
+      <div class="muted">{{ member.email }} · {{ member.role }}</div>
+    </div>
+    <p *ngIf="members.length === 0" class="muted">No members yet.</p>
+  </div>
+</section>

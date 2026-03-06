@@ -1,0 +1,37 @@
+<section>
+  <h1>Dashboard</h1>
+  <p class="muted">Quick overview of your household activity.</p>
+</section>
+
+<section>
+  <h2>Recent documents</h2>
+  <div class="list">
+    <div class="card" *ngFor="let doc of recentDocs">
+      <strong>{{ doc.title }}</strong>
+      <div class="muted">{{ doc.category }} · {{ doc.uploadedAt | date:'short' }}</div>
+    </div>
+    <p *ngIf="recentDocs.length === 0" class="muted">No documents yet.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Open tasks</h2>
+  <div class="list">
+    <div class="card" *ngFor="let task of openTasks">
+      <strong>{{ task.title }}</strong>
+      <div class="muted">Status: {{ task.status }} · Due: {{ task.dueDate || 'N/A' }}</div>
+    </div>
+    <p *ngIf="openTasks.length === 0" class="muted">No open tasks.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Shopping list</h2>
+  <div class="list">
+    <div class="card" *ngFor="let item of shopping">
+      <strong>{{ item.name }}</strong>
+      <div class="muted">{{ item.category }}</div>
+    </div>
+    <p *ngIf="shopping.length === 0" class="muted">All items are checked.</p>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<section>
+  <h1>Tasks</h1>
+  <p class="muted">Create and track household tasks.</p>
+</section>
+
+<section>
+  <h2>Create task</h2>
+  <div class="grid grid-2">
+    <div>
+      <label>Title</label>
+      <input [(ngModel)]="title" type="text" />
+    </div>
+    <div>
+      <label>Description</label>
+      <input [(ngModel)]="description" type="text" />
+    </div>
+  </div>
+  <button (click)="create()">Add</button>
+</section>
+
+<section>
+  <h2>All tasks</h2>
+  <div class="list">
+    <p *ngIf="loading" class="muted">Chargement...</p>
+    <div class="card row" *ngFor="let task of tasks">
+      <div>
+        <strong>{{ task.title }}</strong>
+        <div class="muted">{{ task.status }} · Due: {{ task.dueDate || 'N/A' }}</div>
+      </div>
+      <div class="actions">
+        <button class="secondary" (click)="updateStatus(task, 'IN_PROGRESS')">In progress</button>
+        <button class="secondary" (click)="updateStatus(task, 'DONE')">Done</button>
+        <button (click)="remove(task)">Delete</button>
+      </div>
+    </div>
+    <p *ngIf="tasks.length === 0" class="muted">No tasks yet.</p>
+  </div>
+</section>
